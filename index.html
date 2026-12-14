@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lista de presentes de casamento</title>
+<meta name="claude:search" content="Lista de presentes de casamento para celular, com cartões em duas colunas e pagamento por PIX. Ao tocar em um presente abre uma janela com QR Code e código Copia e Cola; um cartão especial permite escolher qualquer valor. Visual creme, nude e rosado, com títulos em letra cursiva.">
+<meta name="theme-color" content="#fbf5ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: delicado, romântico, calmo — convite de casamento impresso
+   IDEA: cada presente é um cartãozinho de papel com etiqueta de preço; ao tocar, um cartão maior "sobe" da mesa
+   PICTURE: a grade de cartões é o próprio quadro; o cartão do casal como Silvio Santos fecha a lista
+   COLOUR and TYPE: creme-baunilha, nude, rosé-malva no preço; Pinyon Script nos títulos, Cormorant Garamond no texto
+   LAYOUT: duas colunas desde 320px, janela centralizada com fundo escurecido, tudo em uma coluna dentro da janela */
+:root{color-scheme:light;--bg:#fbf5ec;--paper:#fffdf9;--nude:#eadbc8;--line:#e3d3c0;--ink:#4a3a33;--soft:#8a776c;--rose:#6b7546;--rose-d:#59633a;--blush:#e8ecd9;--sage:#454d2c;--beige:#e8dcc7}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Cormorant Garamond",Georgia,serif;overflow-x:clip;min-height:100dvh;
+  background-image:radial-gradient(120% 60% at 0% 0%,#f8e6e4 0,transparent 55%),radial-gradient(110% 50% at 100% 100%,#f3e3d2 0,transparent 60%);background-attachment:fixed}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.script{font-family:"Pinyon Script","Snell Roundhand",cursive;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+body{position:relative}
+.deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.deco svg{position:absolute;width:clamp(78px,22vw,120px);height:auto;color:#b29384;opacity:.8}
+.d-tl{top:calc(env(safe-area-inset-top) + 4px);left:2px}
+.d-tr{top:calc(env(safe-area-inset-top) + 4px);right:2px}
+.d-bl{bottom:calc(env(safe-area-inset-bottom) + 4px);left:2px;width:clamp(66px,18vw,104px)!important}
+.d-br{bottom:calc(env(safe-area-inset-bottom) + 8px);right:4px;width:clamp(62px,17vw,98px)!important}
+.top,.grid,.foot{position:relative;z-index:1}
+</style>
+<div class="deco" aria-hidden="true">
+  <!-- véu de noiva -->
+  <svg class="d-tl" viewBox="0 0 130 150" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 22C30 62 18 104 34 146c22-10 44-12 66-4 10 4 18 4 26-2C104 104 92 60 78 16" fill="#f6e4e2" fill-opacity=".75"/>
+    <path d="M38 24c2 40-6 78 6 118M52 20c4 40 0 82 12 124M66 18c8 40 10 80 30 122" stroke-width=".8" opacity=".6"/>
+    <path d="M34 146c4 4 8 4 12 0s8-4 12 0 8 4 12 0 8-4 12 0 8 4 12 0 8-4 12 0 8 4 12-2" stroke-width=".9"/>
+    <path d="M18 22c18-12 42-14 64-6" stroke-width="1.6"/>
+    <circle cx="24" cy="18" r="2.4" fill="#fffdf9"/><circle cx="36" cy="13" r="2.8" fill="#fffdf9"/><circle cx="50" cy="10.5" r="3.2" fill="#fffdf9"/><circle cx="64" cy="11" r="2.8" fill="#fffdf9"/><circle cx="76" cy="14" r="2.4" fill="#fffdf9"/>
+  </svg>
+  <!-- gravata -->
+  <svg class="d-tr" viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 8l32 30M102 8L70 38" />
+    <path d="M18 8l-6 22 30 18 8-10M102 8l6 22-30 18-8-10" fill="#fffdf9"/>
+    <path d="M50 36h20l-3 16H53z" fill="#e9d2cf"/>
+    <path d="M53 52h14l11 70-18 22-18-22z" fill="#f2dfdc"/>
+    <path d="M55 64l16 14M53 80l21 18M50 98l25 22M49 116l14 13" stroke-width=".8" opacity=".55"/>
+  </svg>
+  <!-- buquê -->
+  <svg class="d-bl" viewBox="0 0 130 140" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 84l-10 48M64 84l-2 50M70 84l8 48" />
+    <path d="M50 100c8 4 22 4 30 0l-2 12c-8 3-18 3-26 0z" fill="#e9d2cf"/>
+    <path d="M64 112c-8 6-16 10-22 20M66 112c6 8 14 12 22 18" stroke-width="1"/>
+    <path d="M30 64c-12-6-20-2-24 6 10 4 18 2 24-6zM100 62c10-8 20-6 24 2-10 6-18 4-24-2zM40 40c-6-10-4-18 4-22 4 10 2 16-4 22zM92 38c4-10 12-14 20-12-2 10-10 14-20 12z" fill="#e3e6d6"/>
+    <g fill="#f6e4e2"><circle cx="46" cy="60" r="15"/><circle cx="82" cy="58" r="15"/><circle cx="64" cy="40" r="15"/><circle cx="64" cy="72" r="13"/></g>
+    <path d="M46 60m-6 0a6 6 0 1 1 6 6 9 9 0 1 1 9-9M82 58m-6 0a6 6 0 1 1 6 6 9 9 0 1 1 9-9M64 40m-6 0a6 6 0 1 1 6 6 9 9 0 1 1 9-9M64 72m-5 0a5 5 0 1 1 5 5 8 8 0 1 1 8-8" stroke-width="1"/>
+  </svg>
+  <!-- alianças -->
+  <svg class="d-br" viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="44" cy="66" r="26"/><circle cx="44" cy="66" r="21" stroke-width=".8" opacity=".6"/>
+    <circle cx="76" cy="66" r="26"/><circle cx="76" cy="66" r="21" stroke-width=".8" opacity=".6"/>
+    <path d="M68 28l8-10 8 10-8 12z" fill="#fffdf9"/><path d="M68 28h16M76 18v22" stroke-width=".8"/>
+    <path d="M30 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM98 6l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" stroke-width="1"/>
+  </svg>
+</div>
+
+<style>
+.top{padding:calc(env(safe-area-inset-top) + 34px) clamp(64px,19vw,110px) 8px;text-align:center;max-width:560px;margin:0 auto}
+.top h1{margin:0 0 14px;font-size:clamp(40px,12vw,58px);line-height:1.1;color:var(--ink);text-wrap:balance}
+.tot{margin:18px calc(-1 * clamp(42px,15vw,90px)) 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;max-width:420px}
+.tot .tl{margin:0 0 8px;color:var(--ink);font-size:17px}.tot b{color:var(--rose-d)}
+.bar{height:8px;border-radius:99px;background:#ebe5d3;overflow:hidden}.bar.big{height:12px}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--rose);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.goal{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fbf8f2}
+.goal .gt{display:flex;justify-content:space-between;gap:6px;margin-top:5px;font-size:13.5px;line-height:1.2;color:var(--soft);white-space:nowrap}
+.card .goal .gt{flex-direction:column;align-items:center;gap:1px;white-space:normal}
+.goal .gt b{color:var(--rose-d)}.goal .ok{color:var(--rose-d);font-weight:700}
+
+.sheet .goal{margin:6px 0 4px;padding:12px 14px}.sheet .goal .gt{font-size:15px}
+.top p{margin:0 calc(-1 * clamp(42px,15vw,90px)) 10px;color:var(--soft);font-size:17.5px;max-width:30em;text-wrap:pretty}
+</style>
+<header class="top">
+  <h1 class="script" id="casal">Lista de presentes</h1>
+  <p>Caros familiares e amigos!</p>
+  <p>Sua presença já é o nosso maior presente! Mas, se quiser nos mimar, criamos uma lista de cotas via PIX para ajudar a construir nossos próximos sonhos.</p>
+  <p>Escolha sua cota favorita e faça parte dessa história com a gente!</p>
+  <div class="tot" id="tot" hidden>
+    <p class="tl">Já recebemos <b id="tg"></b> de <span id="tm"></span></p>
+    <div class="bar big"><i id="tb"></i></div>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:22px 14px 10px;max-width:560px;margin:0 auto}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:10px 10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 1px 0 #fff inset,0 6px 18px -12px rgba(90,60,40,.35);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;appearance:none;width:100%}
+.card:active{box-shadow:0 0 0 2px var(--line),0 6px 18px -12px rgba(90,60,40,.35)}
+.card:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.pic{position:relative;width:100%;aspect-ratio:2/1;border-radius:11px;overflow:hidden;background:var(--nude)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;color:#a58a79;font-size:13px;letter-spacing:.02em;
+  background:repeating-linear-gradient(135deg,#efe3d4 0 10px,#ecdfcf 10px 20px)}
+.ph svg{width:34px;height:34px;opacity:.7}
+.card h3{margin:2px 0 0;font-size:17.5px;line-height:1.15;font-weight:700;text-wrap:balance}
+.card p{margin:0;font-size:14.5px;line-height:1.3;color:var(--soft);text-wrap:pretty;flex:1}
+.price{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 16px;border-radius:999px;background:#6b7546;color:#fff;font-weight:700;font-size:16.5px;white-space:nowrap;
+  box-shadow:0 4px 10px -6px #4a5230}
+.card.vip{grid-column:1/-1;background:linear-gradient(160deg,#fffdf9,#f7e7e5)}
+.card.vip .pic{aspect-ratio:1536/1024}
+.card.vip .vt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:2px 4px;width:100%}
+.card.vip h3{font-size:22px;letter-spacing:.01em}
+.card.vip .price{align-self:center}
+@media(max-width:340px){.grid{gap:9px;padding-inline:10px}.card h3{font-size:16px}.card p{font-size:13.5px}.price{font-size:15px;padding-inline:12px}}
+</style>
+<main class="grid" id="grid" aria-label="Presentes"></main>
+
+<style>
+.foot{text-align:center;color:var(--soft);font-size:14.5px;padding:26px 20px calc(env(safe-area-inset-bottom) + 56px)}
+.foot{max-width:520px;margin:0 auto}.foot p{margin:0 0 10px;text-wrap:pretty}.foot .fb{color:var(--ink);font-size:16px}
+.foot .script{display:block;font-size:34px;color:var(--ink);line-height:1.2;margin-top:6px}
+</style>
+<footer class="foot"><p class="fb">Cada gesto de afeto será recebido com imensa gratidão e fará parte da construção dos nossos primeiros sonhos juntos. Muito obrigado por celebrar o amor ao nosso lado!</p><p>Deixe seu nome e um desejo em uma mensagem especial junto com o seu presente para guardarmos no coração e agradecermos com todo carinho!</p><span class="script">Lucélia e Genésio</span></footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));
+  background:rgba(40,26,22,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
+.ov.on{opacity:1;visibility:visible;transition:opacity .28s ease}
+.sheet{position:relative;width:100%;max-width:400px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--paper);border-radius:22px;padding:22px 20px 18px;text-align:center;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.45);transform:translate3d(0,36px,0);opacity:0;transition:transform .42s cubic-bezier(.2,1.25,.4,1),opacity .25s ease}
+.ov.on .sheet{transform:none;opacity:1}
+.pic img{image-rendering:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--soft);font-size:26px;line-height:1;cursor:pointer}
+.sheet h2{margin:4px 34px 12px;font-size:clamp(34px,10vw,42px);line-height:1.1;font-weight:400;color:var(--ink);text-wrap:balance}
+.sheet .pic{max-width:100%;margin:0 auto;border-radius:14px}
+.sheet .pic.big{max-width:100%;aspect-ratio:1536/1024}
+.desc{margin:14px 4px 4px;font-size:18px;color:var(--ink);text-wrap:pretty}
+.amt{margin:4px 0 6px;font-size:26px;font-weight:700;color:var(--rose-d)}
+.free{display:grid;gap:10px;margin:12px 0 4px}
+.free input{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:center;font-size:20px;padding:8px 12px;outline:none}
+.free input:focus{border-color:var(--rose);box-shadow:0 0 0 3px var(--blush)}
+.err{color:#b23a48;font-size:15px;min-height:0;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;padding:10px 14px;font-weight:700;font-size:17.5px;cursor:pointer;transition:background .25s ease,transform .12s ease}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.b-main{background:var(--rose);color:#fff}
+.b-ok{background:var(--sage);color:#fff;animation:pop .35s ease}
+.b-close{background:var(--beige);color:var(--soft);margin-top:12px}
+.btn svg{width:20px;height:20px;flex:none}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}
+.pix{margin-top:6px;animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qr{width:min(240px,70vw);aspect-ratio:1;margin:10px auto 14px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.qr svg{display:block;width:100%;height:100%}
+.code{margin:12px 0 8px;padding:10px 12px;background:#faf6f0;border:1px dashed var(--line);border-radius:12px;font:13px/1.45 ui-monospace,Menlo,monospace;color:var(--soft);text-align:left;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;max-height:96px;overflow-y:auto}
+.how{margin:0;font-size:15px;color:var(--soft)}
+.toast{margin:8px 0 0;font-size:15.5px;color:var(--sage);font-weight:700;opacity:0;transition:opacity .25s}
+.toast.on{opacity:1}
+.cfg{margin:12px 0 0;padding:14px;border-radius:12px;background:var(--blush);color:var(--rose-d);font-size:15.5px}
+</style>
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <button class="x" id="x" type="button" aria-label="Fechar">×</button>
+    <h2 class="script" id="mt"></h2>
+    <div id="mi"></div>
+    <p class="desc" id="md"></p>
+    <p class="amt" id="ma"></p>
+    <div id="mg"></div>
+    <form class="free" id="free" hidden novalidate>
+      <input id="val" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="go" placeholder="Quanto você quer dar? (R$)" aria-label="Valor do presente em reais">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn b-main" type="submit" id="gen">Gerar PIX</button>
+    </form>
+    <div id="pixbox"></div>
+    <button class="btn b-close" id="close" type="button">Fechar</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/qrcode.js"></script>
+<script>
+{
+const C = window.CONFIG, $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19v-3h-19zM12 6v14.5M12 6c-1.5-3-5.5-3.5-5.5-1S9 6 12 6zm0 0c1.5-3 5.5-3.5 5.5-1S15 6 12 6z"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg>';
+
+/* ---------- Topo ---------- */
+if (C.casal) { $("casal").textContent = C.casal; document.title = C.casal + " · Lista de presentes"; }
+
+/* ---------- Área de imagem (com espaço reservado) ---------- */
+const brl0 = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL", maximumFractionDigits: (v % 1 ? 2 : 0), minimumFractionDigits: (v % 1 ? 2 : 0)});
+function goal(got, meta) {
+  got = +got || 0; meta = +meta || 0;
+  if (!meta) return got ? '<div class="goal"><div class="gt"><span><b>' + brl0(got) + '</b> recebidos</span></div></div>' : '';
+  const p = Math.min(100, Math.round(got / meta * 100));
+  return '<div class="goal"><div class="bar"><i data-w="' + p + '"></i></div><div class="gt">' +
+    (got >= meta ? '<span class="ok">Meta alcançada!</span>' : '<span><b>' + brl0(got) + '</b> recebidos</span>') +
+    '<span>meta ' + brl0(meta) + '</span></div></div>';
+}
+function fillBars(root) { requestAnimationFrame(() => requestAnimationFrame(() => root.querySelectorAll(".bar i[data-w]").forEach(i => i.style.width = i.dataset.w + "%"))); }
+function pic(src, alt, extra, pos) {
+  const ph = '<div class="ph">' + GIFT + '<span>Foto em breve</span></div>';
+  if (!src) return '<div class="pic ' + (extra||"") + '">' + ph + '</div>';
+  return '<div class="pic ' + (extra||"") + '">' + ph +
+    '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" onerror="this.remove()" style="position:relative' + (pos ? ';object-position:' + esc(pos) : '') + '"></div>';
+}
+
+/* ---------- Cartões ---------- */
+const grid = $("grid");
+grid.innerHTML = C.presentes.map((g, i) =>
+  '<button type="button" class="card" data-i="' + i + '">' + pic(g.img, g.nome, '', g.posicao) +
+  '<h3>' + esc(g.nome) + '</h3><p>' + esc(g.descricao) + '</p>' + goal(g.arrecadado, g.meta) +
+  '<span class="price">' + brl(g.valor) + '</span></button>').join("") +
+  '<button type="button" class="card vip" data-i="vip">' + pic(C.especial.img, "O casal caracterizado como Silvio Santos") +
+  '<span class="vt"><h3>' + esc(C.especial.titulo) + '</h3><p>' + esc(C.especial.descricao) + '</p>' +
+  goal(C.especial.arrecadado, 0) + '<span class="price">Você escolhe</span></span></button>';
+fillBars(grid);
+{
+  const got = C.presentes.reduce((a, g) => a + (+g.arrecadado || 0), 0) + (+C.especial.arrecadado || 0);
+  const meta = C.presentes.reduce((a, g) => a + (+g.meta || 0), 0);
+  if (meta) { $("tg").textContent = brl(got); $("tm").textContent = brl(meta); $("tb").dataset.w = Math.min(100, Math.round(got / meta * 100)); $("tot").hidden = false; fillBars($("tot")); }
+}
+grid.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openGift(c.dataset.i, c); });
+
+/* ---------- PIX (BR Code / EMV, padrão do Banco Central) ---------- */
+const clean = (s, n) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 ]/g, "").toUpperCase().trim().slice(0, n);
+const tlv = (id, v) => id + String(v.length).padStart(2, "0") + v;
+function crc16(s) {
+  let c = 0xFFFF;
+  for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; }
+  return c.toString(16).toUpperCase().padStart(4, "0");
+}
+function pixPayload(valor) {
+  const p = C.pix;
+  const s = tlv("00", "01") +
+    tlv("26", tlv("00", "br.gov.bcb.pix") + tlv("01", p.chave.trim())) +
+    tlv("52", "0000") + tlv("53", "986") + tlv("54", valor.toFixed(2)) + tlv("58", "BR") +
+    tlv("59", clean(p.recebedor, 25)) + tlv("60", clean(p.cidade, 15)) +
+    tlv("62", tlv("05", "***")) + "6304";
+  return s + crc16(s);
+}
+window.pixPayload = pixPayload; window.crc16 = crc16;
+const pixReady = () => !!(C.pix.chave && C.pix.recebedor && C.pix.cidade);
+
+function renderPix(valor) {
+  const box = $("pixbox");
+  if (!pixReady()) {
+    box.innerHTML = '<div class="cfg">O QR Code PIX aparece aqui assim que os dados bancários forem configurados.</div>';
+    return;
+  }
+  const code = pixPayload(valor);
+  const q = qrcode(0, "M"); q.addData(code); q.make();
+  box.innerHTML = '<div class="pix"><div class="qr" role="img" aria-label="QR Code PIX de ' + brl(valor) + '">' + q.createSvgTag({cellSize: 4, margin: 0, scalable: true}) + '</div>' +
+    '<button type="button" class="btn b-main" id="cp">' + COPY + '<span>Copiar código PIX (' + brl(valor) + ')</span></button>' +
+    '<p class="toast" id="toast" aria-live="polite"></p>' +
+    '<div class="code" id="code"></div>' +
+    '<p class="how">No app do seu banco: <b>PIX → PIX Copia e Cola</b>, cole o código e confirme. Ou escaneie o QR Code de outro celular.</p></div>';
+  $("code").textContent = code;
+  $("cp").addEventListener("click", () => copy(code, valor));
+}
+
+/* ---------- Copiar de verdade (com alternativa para navegadores antigos) ---------- */
+let tmr;
+async function copy(text, valor) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+  if (!ok) {
+    const t = document.createElement("textarea");
+    t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    document.body.appendChild(t); t.focus(); t.select(); t.setSelectionRange(0, text.length);
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    t.remove();
+  }
+  const b = $("cp"), toast = $("toast");
+  if (!b) return;
+  if (ok) {
+    b.className = "btn b-ok"; b.innerHTML = CHECK + "<span>Copiado! Agora é só colar no app do banco</span>";
+    toast.textContent = "Código PIX copiado"; toast.classList.add("on");
+    clearTimeout(tmr);
+    tmr = setTimeout(() => { if (!$("cp")) return; $("cp").className = "btn b-main"; $("cp").innerHTML = COPY + "<span>Copiar código PIX (" + brl(valor) + ")</span>"; toast.classList.remove("on"); }, 4000);
+  } else {
+    const r = document.createRange(); r.selectNodeContents($("code")); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    toast.textContent = "Toque e segure no código abaixo e escolha Copiar."; toast.classList.add("on");
+  }
+}
+
+/* ---------- Janela flutuante ---------- */
+const ov = $("ov"), sheet = $("sheet");
+let lastFocus = null, scrollY = 0;
+function lock(on) {
+  const b = document.body;
+  if (on) { scrollY = window.scrollY; b.style.position = "fixed"; b.style.top = -scrollY + "px"; b.style.left = "0"; b.style.right = "0"; }
+  else { b.style.position = b.style.top = b.style.left = b.style.right = ""; window.scrollTo(0, scrollY); }
+}
+function openGift(i, from) {
+  lastFocus = from; clearTimeout(tmr);
+  const vip = i === "vip";
+  const g = vip ? null : C.presentes[+i];
+  $("mt").textContent = vip ? "Quem quer dar dinheiro?" : g.nome;
+  $("mi").innerHTML = vip ? pic(C.especial.img, "O casal caracterizado como Silvio Santos", "big") : pic(g.img, g.nome, '', g.posicao);
+  $("md").textContent = vip ? C.especial.descricao : g.descricao;
+  $("ma").textContent = vip ? "" : brl(g.valor);
+  $("ma").hidden = vip;
+  $("mg").innerHTML = vip ? goal(C.especial.arrecadado, 0) : goal(g.arrecadado, g.meta); fillBars($("mg"));
+  $("free").hidden = !vip; $("val").value = ""; $("err").textContent = "";
+  $("pixbox").innerHTML = "";
+  if (!vip) renderPix(g.valor);
+  sheet.scrollTop = 0;
+  lock(true);
+  ov.classList.add("on"); ov.setAttribute("aria-hidden", "false");
+  setTimeout(() => $("x").focus({preventScroll: true}), 60);
+}
+function closeGift() {
+  if (!ov.classList.contains("on")) return;
+  ov.classList.remove("on"); ov.setAttribute("aria-hidden", "true");
+  document.activeElement && document.activeElement.blur();
+  lock(false);
+  if (lastFocus) lastFocus.focus({preventScroll: true});
+}
+$("x").addEventListener("click", closeGift);
+$("close").addEventListener("click", closeGift);
+ov.addEventListener("click", e => { if (e.target === ov) closeGift(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeGift(); });
+
+/* ---------- Valor livre ---------- */
+function parseValor(raw) {
+  let s = String(raw).replace(/[^\d.,]/g, "");
+  if (!s) return NaN;
+  const lc = s.lastIndexOf(","), ld = s.lastIndexOf(".");
+  if (lc > -1 && ld > -1) { const dec = lc > ld ? "," : "."; s = s.split(dec === "," ? "." : ",").join("").replace(dec, "."); }
+  else if (lc > -1) { s = s.split(",").length > 2 ? s.replace(/,/g, "") : s.replace(",", "."); }
+  else if (ld > -1) { const parts = s.split("."); if (parts.length > 2 || parts[parts.length - 1].length === 3) s = s.replace(/\./g, ""); }
+  return Math.round(parseFloat(s) * 100) / 100;
+}
+window.parseValor = parseValor;
+$("free").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = parseValor($("val").value);
+  if (!(v >= 1)) { $("err").textContent = "Digite um valor a partir de R$ 1,00."; $("pixbox").innerHTML = ""; $("ma").hidden = true; return; }
+  if (v > 999999.99) { $("err").textContent = "Esse valor é alto demais para um PIX por QR Code."; return; }
+  $("err").textContent = "";
+  $("val").value = v.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  $("val").blur();
+  $("ma").textContent = brl(v); $("ma").hidden = false;
+  renderPix(v);
+  setTimeout(() => { const p = $("pixbox"); sheet.scrollTo({top: p.offsetTop - 70, behavior: "smooth"}); }, 120);
+});
+}
+</script>
+</body>
+</html>

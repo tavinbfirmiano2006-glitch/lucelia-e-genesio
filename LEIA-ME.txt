@@ -1,0 +1,14 @@
+LISTA DE PRESENTES - Lucelia e Genesio
+
+COMO COLOCAR NO AR COM LINK PROPRIO (gratis, sem login para os convidados)
+1) Descompacte este ZIP (no celular: toque no arquivo; no computador: clique duas vezes).
+2) Abra https://app.netlify.com/drop e crie uma conta gratuita (pode entrar com o Google).
+3) Arraste a PASTA inteira (a que tem o index.html dentro) para a area indicada.
+4) Pronto: aparece um link do tipo https://nome-aleatorio.netlify.app
+   Em "Site configuration > Change site name" da para trocar para algo como
+   https://lucelia-e-genesio.netlify.app
+
+PARA EDITAR
+- Metas, valores recebidos, textos e PIX: arquivo js/config.js
+- Fotos: pasta img/
+Depois de editar, arraste a pasta de novo em "Deploys" no Netlify.
