@@ -223,7 +223,7 @@ grid.innerHTML = C.presentes.map((g, i) =>
   '<h3>' + esc(g.nome) + '</h3><p>' + esc(g.descricao) + '</p>' + goal(g.arrecadado, g.meta) +
   '<span class="price">' + brl(g.valor) + '</span></button>').join("") +
   '<button type="button" class="card vip" data-i="vip">' + pic(C.especial.img, "O casal caracterizado como Silvio Santos") +
-  '<span class="vt"><h3>' + esc(C.especial.titulo) + '</h3><p>' + esc(C.especial.descricao) + '</p>' +
+  '<span class="vt"><h3>' + esc(C.especial.titulo) + '</h3>' + (C.especial.descricao ? '<p>' + esc(C.especial.descricao) + '</p>' : '') +
   goal(C.especial.arrecadado, 0) + '<span class="price">VOCÊ ESCOLHE O VALOR</span></span></button>';
 fillBars(grid);
 {
@@ -310,6 +310,7 @@ function openGift(i, from) {
   $("mt").textContent = vip ? "Quem quer dar dinheiro?" : g.nome;
   $("mi").innerHTML = vip ? pic(C.especial.img, "O casal caracterizado como Silvio Santos", "big") : pic(g.img, g.nome, '', g.posicao);
   $("md").textContent = vip ? C.especial.descricao : g.descricao;
+  $("md").hidden = !$("md").textContent;
   $("ma").textContent = vip ? "" : brl(g.valor);
   $("ma").hidden = vip;
   $("mg").innerHTML = vip ? goal(C.especial.arrecadado, 0) : goal(g.arrecadado, g.meta); fillBars($("mg"));

@@ -47,7 +47,7 @@ window.CONFIG = {
   especial: {
     titulo: "QUEM QUER DAR DINHEIRO?",
     img: "img/quem-quer-dar-dinheiro-2.jpg",
-    descricao: "Não tem valor certo: tem o tamanho do seu amor por nós, solte o PIX com carinho, faça parte da nossa história, deixe o seu amor virar presente e nos ajude a realizar esse sonho.",
+    descricao: "",
     arrecadado: 0       // total recebido pelo valor livre
   }
 };
