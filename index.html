@@ -81,6 +81,9 @@ body{position:relative}
 .bar{height:8px;border-radius:99px;background:#ebe5d3;overflow:hidden}.bar.big{height:12px}
 .bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--rose);transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .goal{width:100%;padding:0}
+.hint{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;line-height:1.2;color:var(--rose-d);font-weight:600;margin-top:2px}
+.hint svg{width:20px;height:20px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 .goal .gt{display:flex;justify-content:space-between;gap:6px;margin-top:0;font-size:13.5px;line-height:1.2;color:var(--soft);white-space:nowrap}
 .card .goal .gt{flex-direction:column;align-items:center;gap:1px;white-space:normal}
 .goal .gt b{color:var(--rose-d)}.goal .ok{color:var(--rose-d);font-weight:700}
@@ -192,6 +195,7 @@ const C = window.CONFIG, $ = id => document.getElementById(id);
 const brl = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19v-3h-19zM12 6v14.5M12 6c-1.5-3-5.5-3.5-5.5-1S9 6 12 6zm0 0c1.5-3 5.5-3.5 5.5-1S15 6 12 6z"/></svg>';
+const HINT = '<span class="hint">Toque para pegar o PIX<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6"/></svg></span>';
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg>';
 
@@ -220,11 +224,11 @@ function pic(src, alt, extra, pos) {
 const grid = $("grid");
 grid.innerHTML = C.presentes.map((g, i) =>
   '<button type="button" class="card" data-i="' + i + '">' + pic(g.img, g.nome, '', g.posicao) +
-  '<h3>' + esc(g.nome) + '</h3><p>' + esc(g.descricao) + '</p>' + goal(g.arrecadado, g.meta) +
+  '<h3>' + esc(g.nome) + '</h3><p>' + esc(g.descricao) + '</p>' + HINT +
   '<span class="price">' + brl(g.valor) + '</span></button>').join("") +
   '<button type="button" class="card vip" data-i="vip">' + pic(C.especial.img, "O casal caracterizado como Silvio Santos") +
   '<span class="vt"><h3>' + esc(C.especial.titulo) + '</h3>' + (C.especial.descricao ? '<p>' + esc(C.especial.descricao) + '</p>' : '') +
-  goal(C.especial.arrecadado, 0) + '<span class="price">VOCÊ ESCOLHE O VALOR</span></span></button>';
+  HINT + '<span class="price">VOCÊ ESCOLHE O VALOR</span></span></button>';
 fillBars(grid);
 {
   const got = C.presentes.reduce((a, g) => a + (+g.arrecadado || 0), 0) + (+C.especial.arrecadado || 0);
@@ -313,7 +317,7 @@ function openGift(i, from) {
   $("md").hidden = !$("md").textContent;
   $("ma").textContent = vip ? "" : brl(g.valor);
   $("ma").hidden = vip;
-  $("mg").innerHTML = vip ? goal(C.especial.arrecadado, 0) : goal(g.arrecadado, g.meta); fillBars($("mg"));
+  $("mg").innerHTML = "";
   $("free").hidden = !vip; $("val").value = ""; $("err").textContent = "";
   $("pixbox").innerHTML = "";
   if (!vip) renderPix(g.valor);
