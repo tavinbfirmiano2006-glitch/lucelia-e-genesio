@@ -224,7 +224,7 @@ grid.innerHTML = C.presentes.map((g, i) =>
   '<span class="price">' + brl(g.valor) + '</span></button>').join("") +
   '<button type="button" class="card vip" data-i="vip">' + pic(C.especial.img, "O casal caracterizado como Silvio Santos") +
   '<span class="vt"><h3>' + esc(C.especial.titulo) + '</h3><p>' + esc(C.especial.descricao) + '</p>' +
-  goal(C.especial.arrecadado, 0) + '<span class="price">Você escolhe</span></span></button>';
+  goal(C.especial.arrecadado, 0) + '<span class="price">VOCÊ ESCOLHE O VALOR</span></span></button>';
 fillBars(grid);
 {
   const got = C.presentes.reduce((a, g) => a + (+g.arrecadado || 0), 0) + (+C.especial.arrecadado || 0);
